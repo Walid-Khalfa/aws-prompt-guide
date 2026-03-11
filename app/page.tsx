@@ -93,7 +93,7 @@ export default function Home() {
                 Follow the Learning Roadmap
               </h2>
               <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-                Not sure where to start? We've organized our prompts into a structured 5-stage learning path, taking you from AWS fundamentals to advanced architecture.
+                Not sure where to start? We&apos;ve organized our prompts into a structured 5-stage learning path, taking you from AWS fundamentals to advanced architecture.
               </p>
               <Link 
                 href="/roadmap" 
