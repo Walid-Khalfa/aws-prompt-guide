@@ -1,4 +1,4 @@
-import { prompts } from "@/data/prompts";
+import { promptSummaries } from "@/data/prompts";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Terminal } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
@@ -19,7 +19,7 @@ export default function PromptsPage() {
         />
       </FadeIn>
 
-      <PromptList prompts={prompts} />
+      <PromptList prompts={promptSummaries} />
 
       {/* Playground Placeholder */}
       <FadeIn delay={0.2}>

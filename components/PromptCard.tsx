@@ -1,20 +1,21 @@
 "use client";
 
-import { Prompt } from "@/data/prompts";
+import { Prompt, PromptSummary } from "@/data/prompts";
 import { ArrowRight, Sparkles, Copy, Check, BarChart2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
 interface PromptCardProps {
-  prompt: Prompt;
+  prompt: Prompt | PromptSummary;
   detailed?: boolean;
 }
 
 export function PromptCard({ prompt, detailed = false }: PromptCardProps) {
   const [copied, setCopied] = useState(false);
+  const detailedPrompt = prompt as Prompt;
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(prompt.promptTemplate);
+  const handleCopy = (promptTemplate: string) => {
+    navigator.clipboard.writeText(promptTemplate);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -46,24 +47,24 @@ export function PromptCard({ prompt, detailed = false }: PromptCardProps) {
         {prompt.shortDescription}
       </p>
 
-      {detailed && (
+      {detailed ? (
         <div className="mt-2 mb-8 space-y-6 flex-grow">
           <div className="p-5 rounded-xl bg-slate-50 border border-slate-100">
             <h4 className="text-xs font-bold text-slate-900 mb-2 uppercase tracking-widest">The Problem</h4>
-            <p className="text-sm text-slate-600 leading-relaxed">{prompt.problemDescription}</p>
+            <p className="text-sm text-slate-600 leading-relaxed">{detailedPrompt.problemDescription}</p>
           </div>
           <div className="p-5 rounded-xl bg-slate-50 border border-slate-100">
             <h4 className="text-xs font-bold text-slate-900 mb-2 uppercase tracking-widest">Example Use Case</h4>
-            <p className="text-sm text-slate-600 leading-relaxed">{prompt.exampleUseCase}</p>
+            <p className="text-sm text-slate-600 leading-relaxed">{detailedPrompt.exampleUseCase}</p>
           </div>
           <div className="p-5 rounded-xl bg-slate-50 border border-slate-100">
             <h4 className="text-xs font-bold text-slate-900 mb-2 uppercase tracking-widest">Expected Output</h4>
-            <p className="text-sm text-slate-600 leading-relaxed">{prompt.expectedOutput}</p>
+            <p className="text-sm text-slate-600 leading-relaxed">{detailedPrompt.expectedOutput}</p>
           </div>
           <div className="p-5 rounded-xl bg-slate-50 border border-slate-100">
             <h4 className="text-xs font-bold text-slate-900 mb-2 uppercase tracking-widest">Key Services</h4>
             <div className="flex flex-wrap gap-2 mt-2">
-              {prompt.keyServices.map(service => (
+              {detailedPrompt.keyServices.map(service => (
                 <span key={service} className="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700 text-xs font-semibold">
                   {service}
                 </span>
@@ -79,31 +80,47 @@ export function PromptCard({ prompt, detailed = false }: PromptCardProps) {
                   <div className="w-3 h-3 rounded-full bg-slate-700/50" />
                 </div>
                 <button
-                  onClick={handleCopy}
+                  onClick={() => handleCopy(detailedPrompt.promptTemplate)}
                   aria-label="Copy prompt text"
-                  className="text-xs font-medium text-slate-400 hover:text-white transition-colors flex items-center gap-1.5 bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-md"
+                  className={`text-xs font-bold transition-all duration-200 flex items-center gap-1.5 px-3 py-1.5 rounded-md ${
+                    copied 
+                      ? "bg-emerald-500 text-white" 
+                      : "text-slate-400 hover:text-white bg-white/5 hover:bg-white/10"
+                  }`}
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
+                  {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
                   {copied ? "Copied!" : "Copy Prompt"}
                 </button>
               </div>
               <div className="p-5 overflow-y-auto max-h-96">
                 <pre className="text-[13px] leading-relaxed text-slate-300 font-mono whitespace-pre-wrap break-words">
-                  {prompt.promptTemplate}
+                  {detailedPrompt.promptTemplate}
                 </pre>
               </div>
             </div>
           </div>
         </div>
-      )}
-
-      {!detailed && (
-        <Link 
-          href={`/prompts/${prompt.id}`}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 hover:text-blue-600 transition-colors mt-auto group-hover:translate-x-1 duration-200"
-        >
-          View details <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </Link>
+      ) : (
+        <div className="mt-auto pt-6 flex items-center justify-between border-t border-slate-100/60">
+          <Link 
+            href={`/prompts/${prompt.id}`}
+            className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-blue-600 transition-colors group-hover:translate-x-1 duration-200"
+          >
+            View details <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+          <button
+            onClick={() => handleCopy(prompt.promptTemplate!)}
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 shadow-sm ${
+              copied 
+                ? "bg-emerald-600 text-white scale-105 shadow-emerald-200" 
+                : "bg-slate-100 text-slate-600 hover:bg-slate-900 hover:text-white hover:shadow-lg"
+            }`}
+            title="Quick copy prompt"
+          >
+            {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? "Copied!" : "Copy"}
+          </button>
+        </div>
       )}
     </div>
   );

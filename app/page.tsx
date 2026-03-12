@@ -1,138 +1,122 @@
-import Link from "next/link";
-import { ArrowRight, Code2, ShieldCheck, Zap } from "lucide-react";
-import { prompts } from "@/data/prompts";
-import { PromptCard } from "@/components/PromptCard";
-import { SectionHeader } from "@/components/SectionHeader";
-import { CTASection } from "@/components/CTASection";
-import { FadeIn } from "@/components/FadeIn";
-import { HeroSection } from "@/components/HeroSection";
+import Link from 'next/link';
+import { Sparkles, Terminal, BookOpen, GitCompare, ArrowRight, ShieldCheck, Zap, BarChart3 } from 'lucide-react';
+import { FadeIn } from '@/components/FadeIn';
 
 export default function Home() {
-  // Display only top 3 prompts on homepage
-  const featuredPrompts = prompts.slice(0, 3);
-
   return (
-    <div className="flex flex-col">
+    <main className="min-h-screen">
       {/* Hero Section */}
-      <HeroSection />
-
-      {/* Featured Prompts Section */}
-      <section className="py-20 md:py-32 bg-slate-50/50 border-y border-slate-200/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeIn>
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-6">
-              <SectionHeader 
-                title="A curated toolkit of reusable prompts for real AWS workflows." 
-                subtitle="Stop wrestling with blank context windows. Start with proven prompts designed to generate production-ready AWS solutions."
-              />
-              <Link href="/prompts" className="shrink-0 text-slate-900 font-semibold hover:text-blue-600 transition-colors flex items-center gap-2 mb-4 md:mb-16">
-                View all prompts <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </FadeIn>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {featuredPrompts.map((prompt, index) => (
-              <FadeIn key={prompt.id} delay={index * 0.1}>
-                <PromptCard prompt={prompt} />
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why This Matters */}
-      <section className="py-20 md:py-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeIn>
-            <SectionHeader 
-              title="Why this matters" 
-              subtitle="AWS is incredibly powerful, but the sheer number of services and configuration options can be overwhelming. These prompts help reduce friction for builders by turning complex architecture, security, and cost questions into actionable guidance."
-              centered
-            />
-          </FadeIn>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-16 md:mt-20">
-            <FadeIn delay={0.1}>
-              <div className="text-center flex flex-col items-center">
-                <div className="w-16 h-16 bg-white border border-slate-200/60 shadow-sm rounded-2xl flex items-center justify-center mb-6 text-slate-700">
-                  <Code2 className="w-8 h-8" aria-hidden="true" />
-                </div>
-                <h3 className="text-xl md:text-2xl font-extrabold font-display mb-3 tracking-tight text-slate-900">Accelerate Design</h3>
-                <p className="text-slate-600 leading-relaxed text-base md:text-lg">Go from idea to infrastructure diagram and Terraform code in minutes instead of days.</p>
+      <section className="relative pt-20 pb-32 overflow-hidden bg-slate-50">
+        <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#0f172a_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center">
+            <FadeIn>
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest mb-8">
+                <Sparkles className="w-3.5 h-3.5" />
+                Competition Ready - AWS Prompt Toolkit
               </div>
-            </FadeIn>
-            <FadeIn delay={0.2}>
-              <div className="text-center flex flex-col items-center">
-                <div className="w-16 h-16 bg-white border border-slate-200/60 shadow-sm rounded-2xl flex items-center justify-center mb-6 text-slate-700">
-                  <ShieldCheck className="w-8 h-8" aria-hidden="true" />
-                </div>
-                <h3 className="text-xl md:text-2xl font-extrabold font-display mb-3 tracking-tight text-slate-900">Secure by Default</h3>
-                <p className="text-slate-600 leading-relaxed text-base md:text-lg">Generate least-privilege IAM policies and secure network configurations instantly.</p>
-              </div>
-            </FadeIn>
-            <FadeIn delay={0.3}>
-              <div className="text-center flex flex-col items-center">
-                <div className="w-16 h-16 bg-white border border-slate-200/60 shadow-sm rounded-2xl flex items-center justify-center mb-6 text-slate-700">
-                  <Zap className="w-8 h-8" aria-hidden="true" />
-                </div>
-                <h3 className="text-xl md:text-2xl font-extrabold font-display mb-3 tracking-tight text-slate-900">Optimize Costs</h3>
-                <p className="text-slate-600 leading-relaxed text-base md:text-lg">Identify quick wins for cost reduction and right-size your resources effectively.</p>
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      {/* Roadmap Teaser Section */}
-      <section className="py-20 md:py-32 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeIn>
-            <div className="bg-slate-50 border border-slate-200/60 rounded-[2rem] p-8 md:p-16 text-center shadow-sm">
-              <h2 className="text-3xl md:text-4xl font-extrabold font-display mb-6 tracking-tight text-slate-900">
-                Follow the Learning Roadmap
-              </h2>
-              <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-                Not sure where to start? We&apos;ve organized our prompts into a structured 5-stage learning path, taking you from AWS fundamentals to advanced architecture.
+              <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-slate-900 tracking-tight font-display mb-8 leading-[1.05]">
+                Build better on <span className="text-blue-600">AWS</span> <br /> with AI Prompts.
+              </h1>
+              <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed mb-12">
+                Accelerate your cloud journey with production-ready, security-audited, and cost-optimized AI prompts designed specifically for AWS architects and builders.
               </p>
-              <Link 
-                href="/roadmap" 
-                className="inline-flex items-center justify-center gap-2 bg-blue-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-700 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5"
-              >
-                View the Roadmap <ArrowRight className="w-5 h-5" aria-hidden="true" />
-              </Link>
-            </div>
-          </FadeIn>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Link 
+                  href="/prompts" 
+                  className="bg-slate-900 text-white px-10 py-5 rounded-full text-lg font-bold hover:bg-slate-800 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 w-full sm:w-auto text-center"
+                >
+                  Explore the Library
+                </Link>
+                <Link 
+                  href="/services" 
+                  className="bg-white text-slate-900 border border-slate-200 px-10 py-5 rounded-full text-lg font-bold hover:bg-slate-50 transition-all w-full sm:w-auto text-center"
+                >
+                  Service Deep Dives
+                </Link>
+              </div>
+            </FadeIn>
+          </div>
         </div>
       </section>
 
-      {/* Built for Developers */}
-      <section className="py-20 md:py-32 bg-slate-950 text-white border-t border-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      {/* Feature Grid */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <FadeIn delay={0.1}>
+              <div className="group">
+                <div className="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-blue-200 group-hover:scale-110 transition-transform">
+                  <BookOpen className="w-7 h-7 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">Curated Library</h3>
+                <p className="text-slate-600 leading-relaxed">
+                  10+ production-grade prompts covering serverless, security, networking, and cost optimization. Each with detailed problem descriptions and expected outcomes.
+                </p>
+              </div>
+            </FadeIn>
+
+            <FadeIn delay={0.2}>
+              <div className="group">
+                <div className="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-indigo-200 group-hover:scale-110 transition-transform">
+                  <ShieldCheck className="w-7 h-7 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">Deep Dives</h3>
+                <p className="text-slate-600 leading-relaxed">
+                  In-depth architectural analysis and best practices for core AWS services like S3, Lambda, and IAM, fully integrated with our prompt ecosystem.
+                </p>
+              </div>
+            </FadeIn>
+
+            <FadeIn delay={0.3}>
+              <div className="group">
+                <div className="w-14 h-14 bg-amber-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-amber-200 group-hover:scale-110 transition-transform">
+                  <GitCompare className="w-7 h-7 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">Trade-off Analysis</h3>
+                <p className="text-slate-600 leading-relaxed">
+                  A side-by-side comparison tool to help you navigate critical architectural decisions, such as Serverless vs. Managed Containers or NoSQL vs. RDBMS.
+                </p>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Quote / Alignment */}
+      <section className="py-24 bg-slate-950 text-white overflow-hidden relative">
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-blue-600/10 blur-[120px] rounded-full"></div>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <FadeIn>
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight font-display mb-6">
-              Built for developers
+            <Zap className="w-12 h-12 text-blue-500 mx-auto mb-8" />
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-8">
+              Aligned with the AWS <br /> Well-Architected Framework
             </h2>
-            <p className="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-12 md:mb-16">
-              Whether you are a startup team moving fast, a solo builder launching your first SaaS, a cloud engineer optimizing infrastructure, or a technical learner exploring AWS, this toolkit is designed to make you more productive.
+            <p className="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
+              Our prompts are meticulously crafted to ensure your generated infrastructure follows the five pillars: Security, Reliability, Performance Efficiency, Cost Optimization, and Operational Excellence.
             </p>
           </FadeIn>
-          <ul className="flex flex-wrap justify-center gap-3 md:gap-4">
-            {["Developers learning AWS", "Startups launching products", "Teams optimizing costs", "Builders deploying AI", "DevOps engineers"].map((audience, index) => (
-              <FadeIn key={audience} delay={index * 0.1}>
-                <li className="px-4 py-2 md:px-5 md:py-2.5 rounded-full bg-slate-900 border border-slate-800 text-slate-300 text-xs md:text-sm font-bold tracking-widest uppercase">
-                  {audience}
-                </li>
-              </FadeIn>
-            ))}
-          </ul>
         </div>
       </section>
 
       {/* CTA Section */}
-      <FadeIn>
-        <CTASection />
-      </FadeIn>
-    </div>
+      <section className="py-32 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <FadeIn>
+            <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-8 tracking-tight">
+              Ready to elevate your AWS engineering?
+            </h2>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <Link 
+                href="/prompts" 
+                className="bg-blue-600 text-white px-10 py-5 rounded-full text-lg font-bold hover:bg-blue-700 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 flex items-center gap-2 group"
+              >
+                Access the Library <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+    </main>
   );
 }

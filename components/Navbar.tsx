@@ -27,6 +27,12 @@ export function Navbar() {
           <Link href="/prompts" className="text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">
             Prompts
           </Link>
+          <Link href="/services" className="text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">
+            Services
+          </Link>
+          <Link href="/compare" className="text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">
+            Compare
+          </Link>
           <Link href="/roadmap" className="text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">
             Roadmap
           </Link>
@@ -37,7 +43,7 @@ export function Navbar() {
 
         <div className="hidden md:flex items-center gap-4">
           <a 
-            href="https://github.com" 
+            href="https://github.com/Walid-Khalfa/aws-prompt-guide" 
             target="_blank" 
             rel="noopener noreferrer"
             aria-label="View source on GitHub"
@@ -75,6 +81,12 @@ export function Navbar() {
             <Link href="/prompts" onClick={() => setIsMenuOpen(false)} className="text-base font-medium text-slate-700 hover:text-blue-600 transition-colors">
               Prompts
             </Link>
+            <Link href="/services" onClick={() => setIsMenuOpen(false)} className="text-base font-medium text-slate-700 hover:text-blue-600 transition-colors">
+              Services
+            </Link>
+            <Link href="/compare" onClick={() => setIsMenuOpen(false)} className="text-base font-medium text-slate-700 hover:text-blue-600 transition-colors">
+              Compare
+            </Link>
             <Link href="/roadmap" onClick={() => setIsMenuOpen(false)} className="text-base font-medium text-slate-700 hover:text-blue-600 transition-colors">
               Roadmap
             </Link>
@@ -83,7 +95,7 @@ export function Navbar() {
             </Link>
             <div className="h-px bg-slate-100 my-1" />
             <a 
-              href="https://github.com" 
+              href="https://github.com/Walid-Khalfa/aws-prompt-guide" 
               target="_blank" 
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-base font-medium text-slate-700 hover:text-blue-600 transition-colors"

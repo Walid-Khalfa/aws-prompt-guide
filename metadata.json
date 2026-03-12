@@ -1,5 +1,463 @@
 {
-  "name": "AWS Prompt Toolkit",
-  "description": "High-impact prompts to help developers design, secure, optimize, and deploy AWS infrastructure with AI.",
-  "requestFramePermissions": []
+  "name": "CloudForge",
+  "tagline": "Ship faster. Deploy safer.",
+  "version": "1.0.0",
+  "description": "AI-powered infrastructure platform that generates production-ready Terraform and CloudFormation code from natural language. Aligned to AWS Well-Architected Framework.",
+  "author": "CloudForge",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cloudforge/cloudforge"
+  },
+  "product": {
+    "launchDate": "2026-03-12",
+    "pricing": {
+      "free": {
+        "name": "Free",
+        "price": 0,
+        "features": [
+          "20 prompts per month",
+          "Basic search & filtering",
+          "Community Discord access",
+          "1 saved template"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "priceMonthly": 19,
+        "priceAnnual": 15,
+        "features": [
+          "Unlimited prompts",
+          "AI code generation (Terraform/CloudFormation)",
+          "Cost estimation",
+          "Priority support (24hr)",
+          "25 saved templates",
+          "Export to GitHub"
+        ]
+      },
+      "team": {
+        "name": "Team",
+        "pricePerUser": 49,
+        "minUsers": 3,
+        "features": [
+          "Everything in Pro",
+          "Team workspaces",
+          "Team analytics",
+          "SSO (SAML/OIDC)",
+          "Audit logs",
+          "Custom branding",
+          "Dedicated success manager (10+ seats)"
+        ]
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Custom",
+        "features": [
+          "Everything in Team",
+          "On-premise deployment",
+          "Custom integrations",
+          "SLA guarantees",
+          "Unlimited team members",
+          "Custom prompt development",
+          "Quarterly business reviews"
+        ]
+      }
+    }
+  },
+  "statistics": {
+    "totalPrompts": 10,
+    "totalPages": 200,
+    "focusAreas": 6,
+    "skillLevels": 4
+  },
+  "prompts": [
+    {
+      "id": "001",
+      "number": 1,
+      "title": "Production-Ready Serverless API Starter",
+      "filename": "001-serverless-api-starter.md",
+      "level": "Beginner → Intermediate",
+      "focusArea": "Serverless",
+      "tags": ["lambda", "api-gateway", "dynamodb", "cognito", "serverless", "rest-api"],
+      "services": [
+        "AWS Lambda",
+        "Amazon API Gateway",
+        "Amazon DynamoDB",
+        "Amazon Cognito",
+        "AWS X-Ray",
+        "Amazon CloudWatch"
+      ],
+      "description": "Build a complete serverless REST API with Lambda, API Gateway, DynamoDB, Cognito authentication, and full observability.",
+      "deliverables": [
+        "Complete Terraform configuration",
+        "Lambda function code (Node.js/Python)",
+        "Security groups and IAM policies",
+        "CloudWatch alarms and dashboards",
+        "Deployment instructions and testing guide"
+      ],
+      "estimatedCost": "$36-42/month for 1M requests",
+      "bestFor": ["Learning serverless", "Rapid prototyping", "Production APIs"],
+      "path": "data/prompts/001-serverless-api-starter.md"
+    },
+    {
+      "id": "002",
+      "number": 2,
+      "title": "Least-Privilege IAM Policy Generator",
+      "filename": "002-iam-policy-generator.md",
+      "level": "All Levels",
+      "focusArea": "Security",
+      "tags": ["iam", "security", "least-privilege", "compliance", "policy"],
+      "services": [
+        "AWS IAM",
+        "IAM Access Analyzer",
+        "IAM Policy Simulator",
+        "AWS CloudTrail"
+      ],
+      "description": "Generate least-privilege IAM policies based on plain English descriptions of required actions.",
+      "deliverables": [
+        "IAM policy JSON with resource constraints",
+        "Terraform implementation",
+        "Validation steps with IAM Policy Simulator",
+        "Security analysis and troubleshooting guide"
+      ],
+      "estimatedCost": "Free (IAM is free)",
+      "bestFor": ["Security audits", "Compliance", "Learning IAM"],
+      "path": "data/prompts/002-iam-policy-generator.md"
+    },
+    {
+      "id": "003",
+      "number": 3,
+      "title": "Multi-AZ VPC Architecture Generator",
+      "filename": "003-vpc-architecture-generator.md",
+      "level": "Beginner → Intermediate",
+      "focusArea": "Cloud Architecture",
+      "tags": ["vpc", "networking", "multi-az", "subnets", "nat-gateway", "high-availability"],
+      "services": [
+        "Amazon VPC",
+        "Internet Gateway",
+        "NAT Gateway",
+        "VPC Endpoints",
+        "Amazon CloudWatch Logs"
+      ],
+      "description": "Design a production-ready VPC with public/private/database subnets across 3 AZs, NAT Gateways, and VPC endpoints.",
+      "deliverables": [
+        "Complete Terraform using terraform-aws-modules/vpc",
+        "CIDR calculation table",
+        "Security groups for 3-tier architecture",
+        "VPC Flow Logs configuration",
+        "Operational runbook"
+      ],
+      "estimatedCost": "$208-250/month for production",
+      "bestFor": ["Foundation setup", "Learning AWS networking"],
+      "path": "data/prompts/003-vpc-architecture-generator.md"
+    },
+    {
+      "id": "004",
+      "number": 4,
+      "title": "GitHub Actions → AWS Deployment Pipeline",
+      "filename": "004-github-actions-aws-pipeline.md",
+      "level": "All Levels",
+      "focusArea": "DevOps/CI/CD",
+      "tags": ["github-actions", "ci-cd", "oidc", "deployment", "devops", "terraform"],
+      "services": [
+        "AWS IAM",
+        "AWS Lambda",
+        "Amazon API Gateway",
+        "Amazon S3",
+        "Amazon DynamoDB",
+        "Amazon CloudWatch"
+      ],
+      "description": "Create secure CI/CD pipelines using GitHub Actions with OIDC authentication (no access keys stored).",
+      "deliverables": [
+        "4 complete workflow files (CI, deploy-dev/staging/prod, rollback)",
+        "OIDC identity provider and IAM roles",
+        "Blue-green deployment with Lambda aliases",
+        "Automatic rollback on failure",
+        "GitHub repository setup guide"
+      ],
+      "estimatedCost": "$7-21/month",
+      "bestFor": ["Modern DevOps", "Secure deployments", "Multi-environment setups"],
+      "path": "data/prompts/004-github-actions-aws-pipeline.md"
+    },
+    {
+      "id": "005",
+      "number": 5,
+      "title": "AWS Cost Anomaly Detection System",
+      "filename": "005-cost-anomaly-detection.md",
+      "level": "Intermediate",
+      "focusArea": "FinOps",
+      "tags": ["cost", "finops", "budgets", "anomaly-detection", "optimization", "alerts"],
+      "services": [
+        "AWS Budgets",
+        "AWS Cost Anomaly Detection",
+        "AWS Cost Explorer",
+        "Amazon SNS",
+        "AWS Lambda",
+        "Amazon CloudWatch"
+      ],
+      "description": "Implement comprehensive cost monitoring with budgets, anomaly detection, and automated optimization.",
+      "deliverables": [
+        "AWS Budgets with multiple thresholds",
+        "Cost Anomaly Detection monitors",
+        "Lambda functions for automated investigation",
+        "Dev instance scheduler (stop/start)",
+        "CloudWatch dashboard for cost visualization"
+      ],
+      "estimatedCost": "$3.88/month",
+      "potentialSavings": "$1,000+/month",
+      "bestFor": ["Cost control", "FinOps teams", "Preventing bill shock"],
+      "path": "data/prompts/005-cost-anomaly-detection.md"
+    },
+    {
+      "id": "006",
+      "number": 6,
+      "title": "Event-Driven Microservices Architecture Builder",
+      "filename": "006-event-driven-microservices.md",
+      "level": "Intermediate → Advanced",
+      "focusArea": "Cloud Architecture",
+      "tags": ["eventbridge", "sqs", "sns", "lambda", "step-functions", "microservices", "event-driven"],
+      "services": [
+        "Amazon EventBridge",
+        "Amazon SQS",
+        "Amazon SNS",
+        "AWS Lambda",
+        "Amazon DynamoDB",
+        "AWS Step Functions",
+        "AWS X-Ray"
+      ],
+      "description": "Build resilient event-driven microservices with EventBridge, SQS, SNS, Lambda, and Step Functions.",
+      "deliverables": [
+        "EventBridge event bus with rules",
+        "SQS queues with DLQs",
+        "Step Functions workflow for sagas",
+        "CloudEvents schema definitions",
+        "X-Ray distributed tracing"
+      ],
+      "estimatedCost": "$134/month for 10M events",
+      "bestFor": ["Decoupled architectures", "Scalable systems"],
+      "path": "data/prompts/006-event-driven-microservices.md"
+    },
+    {
+      "id": "007",
+      "number": 7,
+      "title": "S3 Event-Driven Image Processing Pipeline",
+      "filename": "007-s3-image-processing-pipeline.md",
+      "level": "Intermediate",
+      "focusArea": "Serverless",
+      "tags": ["s3", "image-processing", "step-functions", "lambda", "rekognition", "cloudfront", "thumbnails"],
+      "services": [
+        "Amazon S3",
+        "Amazon SQS",
+        "AWS Step Functions",
+        "AWS Lambda",
+        "Amazon Rekognition",
+        "Amazon DynamoDB",
+        "Amazon CloudFront"
+      ],
+      "description": "Create a serverless image processing pipeline with automatic thumbnails, optimization, and AI analysis.",
+      "deliverables": [
+        "Step Functions workflow orchestration",
+        "Lambda functions for processing",
+        "Rekognition integration (labels, text, moderation)",
+        "CloudFront CDN for delivery",
+        "DynamoDB metadata table"
+      ],
+      "estimatedCost": "$629/month for 100K images",
+      "bestFor": ["User-generated content", "E-commerce", "Social platforms"],
+      "path": "data/prompts/007-s3-image-processing-pipeline.md"
+    },
+    {
+      "id": "008",
+      "number": 8,
+      "title": "Zero-Trust Network Security Setup",
+      "filename": "008-zero-trust-security.md",
+      "level": "Advanced",
+      "focusArea": "Security",
+      "tags": ["zero-trust", "security", "privatelink", "vpc-endpoints", "ssm", "compliance", "hipaa"],
+      "services": [
+        "Amazon VPC",
+        "VPC Endpoints (PrivateLink)",
+        "AWS Systems Manager",
+        "AWS KMS",
+        "AWS Security Hub",
+        "Amazon GuardDuty",
+        "AWS Config"
+      ],
+      "description": "Implement zero-trust network architecture with VPC endpoints, SSM Session Manager, and comprehensive monitoring.",
+      "deliverables": [
+        "VPC with no internet exposure",
+        "10+ VPC endpoints with restrictive policies",
+        "SSM Session Manager instead of SSH",
+        "Security Hub, GuardDuty, Config enabled",
+        "KMS and S3 policies with VPC restrictions"
+      ],
+      "estimatedCost": "$121.50/month",
+      "bestFor": ["HIPAA compliance", "Enterprise security", "Regulated workloads"],
+      "path": "data/prompts/008-zero-trust-security.md"
+    },
+    {
+      "id": "009",
+      "number": 9,
+      "title": "Right-Sizing Advisor for EC2 & RDS",
+      "filename": "009-rightsizing-advisor.md",
+      "level": "Intermediate → Advanced",
+      "focusArea": "FinOps",
+      "tags": ["rightsizing", "ec2", "rds", "cost-optimization", "finops", "cloudwatch", "automation"],
+      "services": [
+        "Amazon CloudWatch",
+        "AWS Lambda",
+        "Amazon DynamoDB",
+        "Amazon SNS",
+        "Amazon EC2",
+        "Amazon RDS",
+        "AWS EventBridge"
+      ],
+      "description": "Automated cost optimization through CloudWatch metrics analysis and safe rightsizing execution.",
+      "deliverables": [
+        "Metrics collection and analysis Lambda functions",
+        "Rightsizing recommendations with confidence scores",
+        "Approval workflow (low/medium/high risk)",
+        "Automated execution with snapshots/AMIs",
+        "Rollback mechanism for failed changes"
+      ],
+      "estimatedCost": "$12.85/month",
+      "potentialSavings": "$8,000+/month",
+      "bestFor": ["Cost optimization", "Resource efficiency", "FinOps automation"],
+      "path": "data/prompts/009-rightsizing-advisor.md"
+    },
+    {
+      "id": "010",
+      "number": 10,
+      "title": "Full-Stack Observability Dashboard Kit",
+      "filename": "010-observability-dashboard-kit.md",
+      "level": "Intermediate → Advanced",
+      "focusArea": "Observability",
+      "tags": ["observability", "cloudwatch", "x-ray", "dashboards", "alerting", "slo", "runbooks"],
+      "services": [
+        "Amazon CloudWatch",
+        "AWS X-Ray",
+        "Amazon CloudWatch Logs",
+        "Amazon SNS",
+        "Amazon CloudWatch Synthetics",
+        "AWS Lambda"
+      ],
+      "description": "Comprehensive observability with CloudWatch dashboards, X-Ray tracing, composite alarms, and runbooks.",
+      "deliverables": [
+        "5 CloudWatch dashboards (executive, operations, performance, infrastructure, service)",
+        "X-Ray tracing configuration",
+        "Composite alarms with intelligent routing",
+        "SLO/SLI framework with error budgets",
+        "5 detailed incident runbooks"
+      ],
+      "estimatedCost": "$292/month",
+      "bestFor": ["DevOps teams", "SRE", "Production monitoring"],
+      "path": "data/prompts/010-observability-dashboard-kit.md"
+    }
+  ],
+  "focusAreas": {
+    "Security": {
+      "count": 2,
+      "prompts": ["002", "008"],
+      "description": "IAM policies, zero-trust networking, compliance"
+    },
+    "Cloud Architecture": {
+      "count": 2,
+      "prompts": ["003", "006"],
+      "description": "VPC design, event-driven systems"
+    },
+    "Serverless": {
+      "count": 2,
+      "prompts": ["001", "007"],
+      "description": "API starters, image processing pipelines"
+    },
+    "DevOps/CI/CD": {
+      "count": 1,
+      "prompts": ["004"],
+      "description": "GitHub Actions + AWS deployment"
+    },
+    "FinOps": {
+      "count": 2,
+      "prompts": ["005", "009"],
+      "description": "Cost anomaly detection, right-sizing advisor"
+    },
+    "Observability": {
+      "count": 1,
+      "prompts": ["010"],
+      "description": "Full-stack dashboards, alerting, SLOs"
+    }
+  },
+  "skillLevels": {
+    "Beginner → Intermediate": {
+      "count": 2,
+      "prompts": ["001", "003"]
+    },
+    "All Levels": {
+      "count": 2,
+      "prompts": ["002", "004"]
+    },
+    "Intermediate": {
+      "count": 2,
+      "prompts": ["005", "007"]
+    },
+    "Intermediate → Advanced": {
+      "count": 3,
+      "prompts": ["006", "009", "010"]
+    },
+    "Advanced": {
+      "count": 1,
+      "prompts": ["008"]
+    }
+  },
+  "totalEstimatedCost": {
+    "minimum": "$825/month",
+    "maximum": "$1,015/month",
+    "note": "Running all prompts simultaneously in production. Individual prompt costs vary significantly.",
+    "potentialSavings": "$9,000+/month from FinOps prompts (#5, #9)"
+  },
+  "awsWellArchitectedPillars": {
+    "Operational Excellence": {
+      "covered": true,
+      "prompts": ["001", "003", "004", "005", "008", "010"]
+    },
+    "Security": {
+      "covered": true,
+      "prompts": ["001", "002", "003", "004", "006", "007", "008"]
+    },
+    "Reliability": {
+      "covered": true,
+      "prompts": ["003", "004", "006", "007", "008", "009"]
+    },
+    "Performance Efficiency": {
+      "covered": true,
+      "prompts": ["001", "003", "006", "007", "009", "010"]
+    },
+    "Cost Optimization": {
+      "covered": true,
+      "prompts": ["001", "003", "005", "006", "007", "009"]
+    }
+  },
+  "submissionChecklist": {
+    "completePrompt": true,
+    "contextAndDocumentation": {
+      "prerequisites": true,
+      "useCase": true,
+      "expectedOutcome": true,
+      "troubleshootingTips": true
+    },
+    "awsServicesAndBestPractices": {
+      "awsServicesListed": true,
+      "wellArchitectedAlignment": true,
+      "securityBestPractices": true,
+      "costOptimizationStrategies": true
+    },
+    "qualityStandards": {
+      "clearAndActionable": true,
+      "productionReady": true,
+      "wellDocumented": true,
+      "followsAwsBestPractices": true
+    }
+  },
+  "createdAt": "2026-03-11",
+  "updatedAt": "2026-03-11",
+  "version": "1.0.0"
 }

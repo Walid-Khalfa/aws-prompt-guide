@@ -1,23 +1,5 @@
 const fs = require('fs');
 
-const categories = [
-  "AWS Foundations",
-  "IAM and Security",
-  "Networking and VPC",
-  "Compute (EC2, Lambda, ECS, EKS)",
-  "Storage (S3, EFS, EBS)",
-  "Databases (RDS, DynamoDB, Aurora)",
-  "Serverless Architectures",
-  "DevOps and CI/CD",
-  "Observability and Monitoring",
-  "Cost Optimization (FinOps)",
-  "AI and Machine Learning on AWS",
-  "Data Engineering and Analytics",
-  "Startup Architecture",
-  "Enterprise Architecture",
-  "Disaster Recovery and High Availability"
-];
-
 const detailedPrompts = [
   {
     id: "explain-regions-azs",
@@ -141,35 +123,7 @@ const detailedPrompts = [
   }
 ];
 
-let allPrompts = [...detailedPrompts];
-
-let idCounter = 11;
-for (let i = 0; i < 90; i++) {
-  const category = categories[i % categories.length];
-  
-  let level = "Beginner";
-  if (allPrompts.filter(p => p.level === "Beginner").length < 35) {
-    level = "Beginner";
-  } else if (allPrompts.filter(p => p.level === "Intermediate").length < 35) {
-    level = "Intermediate";
-  } else {
-    level = "Advanced";
-  }
-
-  allPrompts.push({
-    id: `generated-prompt-${idCounter}`,
-    title: `AWS ${category} Task ${idCounter}`,
-    category: category,
-    level: level,
-    shortDescription: `A practical prompt for ${category} at the ${level} level.`,
-    problemDescription: `Developers often need help with ${category} tasks. This prompt provides structured guidance.`,
-    promptTemplate: `Act as a senior AWS cloud architect. Provide a detailed solution for [SPECIFIC TASK] in the ${category} domain. Include best practices, security considerations, and infrastructure as code if applicable.`,
-    exampleUseCase: `Implementing a standard pattern for ${category}.`,
-    expectedOutput: `A comprehensive guide, architecture explanation, and code snippets.`,
-    keyServices: [category.split(' ')[0]]
-  });
-  idCounter++;
-}
+const allPrompts = [...detailedPrompts];
 
 const fileContent = `export type SkillLevel = 'Beginner' | 'Intermediate' | 'Advanced';
 
@@ -184,9 +138,35 @@ export interface Prompt {
   exampleUseCase: string;
   expectedOutput: string;
   keyServices: string[];
+  // Competition-required fields
+  prerequisites?: string[];
+  troubleshootingTips?: string[];
+  wellArchitectedAlignment?: {
+    security?: string;
+    reliability?: string;
+    performance?: string;
+    costOptimization?: string;
+    operationalExcellence?: string;
+  };
 }
 
+export type PromptSummary = Pick<
+  Prompt,
+  'id' | 'title' | 'category' | 'level' | 'shortDescription' | 'keyServices'
+>;
+
 export const prompts: Prompt[] = ${JSON.stringify(allPrompts, null, 2)};
+
+export const promptSummaries: PromptSummary[] = prompts.map(
+  ({ id, title, category, level, shortDescription, keyServices }) => ({
+    id,
+    title,
+    category,
+    level,
+    shortDescription,
+    keyServices,
+  })
+);
 `;
 
 fs.writeFileSync('./data/prompts.ts', fileContent);

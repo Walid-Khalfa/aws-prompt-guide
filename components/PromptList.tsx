@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Prompt, SkillLevel } from "@/data/prompts";
+import { PromptSummary, SkillLevel } from "@/data/prompts";
 import { PromptCard } from "@/components/PromptCard";
 import { FadeIn } from "@/components/FadeIn";
 import { Search, Filter } from "lucide-react";
 
 interface PromptListProps {
-  prompts: Prompt[];
+  prompts: PromptSummary[];
 }
 
 export function PromptList({ prompts }: PromptListProps) {
@@ -23,10 +23,15 @@ export function PromptList({ prompts }: PromptListProps) {
   const levels: (SkillLevel | "All")[] = ["All", "Beginner", "Intermediate", "Advanced"];
 
   const filteredPrompts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
     return prompts.filter(prompt => {
-      const matchesSearch = prompt.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                            prompt.shortDescription.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                            prompt.promptTemplate.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesSearch =
+        query.length === 0 ||
+        prompt.title.toLowerCase().includes(query) ||
+        prompt.shortDescription.toLowerCase().includes(query) ||
+        prompt.category.toLowerCase().includes(query) ||
+        prompt.keyServices.some((service) => service.toLowerCase().includes(query));
       const matchesCategory = selectedCategory === "All" || prompt.category === selectedCategory;
       const matchesLevel = selectedLevel === "All" || prompt.level === selectedLevel;
       

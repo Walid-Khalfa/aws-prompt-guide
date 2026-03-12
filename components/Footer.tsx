@@ -16,8 +16,7 @@ export function Footer() {
         </p>
         
         <div className="flex items-center gap-6">
-          <a href="#" aria-label="Follow us on Twitter" className="text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">Twitter</a>
-          <a href="https://github.com" aria-label="View project on GitHub" className="text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">GitHub</a>
+          <a href="https://github.com/Walid-Khalfa/aws-prompt-guide" aria-label="View project on GitHub" className="text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">GitHub</a>
         </div>
       </div>
     </footer>

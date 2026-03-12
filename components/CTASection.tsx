@@ -15,7 +15,7 @@ export function CTASection() {
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <a 
-            href="https://github.com" 
+            href="https://github.com/Walid-Khalfa/aws-prompt-guide" 
             target="_blank" 
             rel="noopener noreferrer"
             aria-label="View project on GitHub"
